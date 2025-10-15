@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion Scolarité — Coming Soon</title>
+    <meta name="description" content="Gestion Scolarité — Coming on 20 Oct 2025 at 22:00">
+    <style>
+        :root { color-scheme: light dark; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.5;
+            display: grid;
+            min-height: 100svh;
+            place-items: center;
+            background: radial-gradient(1200px 600px at 20% 20%, rgba(99,102,241,.08), transparent),
+                        radial-gradient(1000px 500px at 80% 10%, rgba(16,185,129,.08), transparent),
+                        radial-gradient(900px 500px at 50% 100%, rgba(59,130,246,.06), transparent);
+        }
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 24px;
+            text-align: center;
+        }
+        .brand {
+            font-weight: 800;
+            font-size: clamp(28px, 4vw, 44px);
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            margin-top: 8px;
+            opacity: .8;
+            font-size: clamp(14px, 2.2vw, 18px);
+        }
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 28px;
+        }
+        .tile {
+            border-radius: 14px;
+            padding: 18px 10px;
+            backdrop-filter: blur(6px);
+            background: color-mix(in oklab, Canvas, Highlight 6%);
+            border: 1px solid color-mix(in oklab, CanvasText 12%, transparent);
+        }
+        .value {
+            font-variant-numeric: tabular-nums;
+            font-weight: 800;
+            font-size: clamp(28px, 6vw, 48px);
+        }
+        .label {
+            margin-top: 6px;
+            opacity: .75;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+        }
+        .meta {
+            margin-top: 22px;
+            font-size: 13px;
+            opacity: .75;
+        }
+        .footer {
+            margin-top: 28px;
+            font-size: 12px;
+            opacity: .6;
+        }
+        /* Modal */
+        .btn {
+            margin-top: 18px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid color-mix(in oklab, CanvasText 16%, transparent);
+            background: color-mix(in oklab, Canvas, Highlight 4%);
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn:focus { outline: 2px solid color-mix(in oklab, Highlight, CanvasText 20%); outline-offset: 2px; }
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: color-mix(in oklab, CanvasText 10%, transparent);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .overlay[aria-hidden="false"] { display: flex; }
+        .modal {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 14px;
+            background: color-mix(in oklab, Canvas, Highlight 6%);
+            border: 1px solid color-mix(in oklab, CanvasText 12%, transparent);
+            box-shadow: 0 10px 30px rgba(0,0,0,.15);
+            padding: 18px;
+        }
+        .modal header { font-weight: 800; font-size: 18px; margin-bottom: 8px; }
+        .modal p { opacity: .8; margin: 0 0 12px; }
+        .field { display: grid; gap: 8px; margin-top: 10px; }
+        .input {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid color-mix(in oklab, CanvasText 16%, transparent);
+            background: color-mix(in oklab, Canvas, Highlight 4%);
+            font: inherit;
+        }
+        .row { display: flex; gap: 10px; margin-top: 14px; justify-content: flex-end; }
+        .btn.secondary { background: transparent; }
+        @media (max-width: 520px) {
+            .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <main class="container" aria-live="polite">
+        <h1 class="brand">Gestion Scolarité</h1>
+        <p class="subtitle" id="statusText">Coming on 20 Oct 2025 at 22:00</p>
+
+        <section class="countdown" role="timer" aria-atomic="true" aria-label="Countdown to launch">
+            <div class="tile" aria-label="Days">
+                <div class="value" id="days">0</div>
+                <div class="label">Days</div>
+            </div>
+            <div class="tile" aria-label="Hours">
+                <div class="value" id="hours">0</div>
+                <div class="label">Hours</div>
+            </div>
+            <div class="tile" aria-label="Minutes">
+                <div class="value" id="minutes">0</div>
+                <div class="label">Minutes</div>
+            </div>
+            <div class="tile" aria-label="Seconds">
+                <div class="value" id="seconds">0</div>
+                <div class="label">Seconds</div>
+            </div>
+        </section>
+
+        <p class="meta">
+            Target: <time id="targetTime" datetime="2025-10-20T22:00:00">20 Oct 2025, 22:00</time>
+        </p>
+
+        <p class="footer">© <span id="year"></span> Gestion Scolarité</p>
+		<button id="adminBtn" class="btn" type="button">Login as Admin</button>
+    </main>
+
+	<div id="modalOverlay" class="overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+		<div class="modal">
+			<header id="modalTitle">Admin Login</header>
+			<p>Enter the admin password to continue.</p>
+			<form id="adminForm">
+				<div class="field">
+					<label for="adminPassword">Password</label>
+					<input id="adminPassword" class="input" type="password" autocomplete="current-password" placeholder="Enter password" required>
+				</div>
+				<div class="row">
+					<button type="button" id="cancelBtn" class="btn secondary">Cancel</button>
+					<button type="submit" class="btn">Login</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+    <script>
+        (function () {
+            // Configure target launch time here. Interpreted in local timezone.
+            // If you need a specific timezone, replace with UTC form: new Date('2025-10-20T20:00:00Z')
+            const launchDateLocal = new Date('2025-10-20T22:00:00');
+
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            const statusText = document.getElementById('statusText');
+            const targetTimeEl = document.getElementById('targetTime');
+            const yearEl = document.getElementById('year');
+
+            yearEl.textContent = String(new Date().getFullYear());
+            targetTimeEl.setAttribute('datetime', launchDateLocal.toISOString());
+
+            function updateCountdown() {
+                const now = new Date();
+                const ms = launchDateLocal.getTime() - now.getTime();
+
+                if (ms <= 0) {
+                    daysEl.textContent = '0';
+                    hoursEl.textContent = '00';
+                    minutesEl.textContent = '00';
+                    secondsEl.textContent = '00';
+                    statusText.textContent = "We're live!";
+                    statusText.setAttribute('aria-live', 'assertive');
+                    clearInterval(timerId);
+                    return;
+                }
+
+                const totalSeconds = Math.floor(ms / 1000);
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                daysEl.textContent = String(days);
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minutesEl.textContent = String(minutes).padStart(2, '0');
+                secondsEl.textContent = String(seconds).padStart(2, '0');
+            }
+
+            const timerId = setInterval(updateCountdown, 1000);
+            updateCountdown();
+
+			// Admin modal logic
+			const ADMIN_PASSWORD = 'RENGOKU@.*';
+			const adminBtn = document.getElementById('adminBtn');
+			const overlay = document.getElementById('modalOverlay');
+			const form = document.getElementById('adminForm');
+			const passwordInput = document.getElementById('adminPassword');
+			const cancelBtn = document.getElementById('cancelBtn');
+
+			function openModal() {
+				overlay.setAttribute('aria-hidden', 'false');
+				passwordInput.value = '';
+				setTimeout(() => passwordInput.focus(), 0);
+			}
+
+			function closeModal() {
+				overlay.setAttribute('aria-hidden', 'true');
+				adminBtn.focus();
+			}
+
+			adminBtn.addEventListener('click', openModal);
+			cancelBtn.addEventListener('click', closeModal);
+			overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+			document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.getAttribute('aria-hidden') === 'false') closeModal(); });
+
+			form.addEventListener('submit', (e) => {
+				e.preventDefault();
+				const ok = passwordInput.value === ADMIN_PASSWORD;
+				if (ok) {
+					closeModal();
+					window.location.href = 'index2.html';
+				} else {
+					alert('Invalid password.');
+					passwordInput.focus();
+				}
+			});
+        })();
+    </script>
+</body>
+</html>
+
+

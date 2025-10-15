@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestion Scolarité - Enseignants</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before {
+content: "\f3c2";
+}
+</style>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#1e293b',
+secondary: '#06b6d4'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+},
+fontFamily: {
+'poppins': ['Poppins', 'sans-serif'],
+'roboto': ['Roboto', 'sans-serif']
+}
+}
+}
+}
+</script>
+</head>
+<body class="bg-gray-50 font-poppins min-h-screen">
+<header class="bg-primary shadow-lg sticky top-0 z-50">
+<div class="w-full px-6 py-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<div class="text-2xl font-bold text-white">
+<span class="w-8 h-8 flex items-center justify-center"><i class="ri-graduation-cap-fill text-secondary"></i></span>
+</div>
+<h1 class="text-xl font-semibold text-white">Gestion Scolarité</h1>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/873434aa-16e4-4996-8aea-5f1548ffd4b8" data-readdy="true" class="text-gray-300 hover:text-secondary transition-colors duration-300">Tableau de bord</a>
+<a href="#" class="text-white hover:text-secondary transition-colors duration-300 border-b-2 border-secondary pb-1">Enseignants</a>
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0f420672-1d54-46f1-81a5-f1e4e3074d02" data-readdy="true" class="text-gray-300 hover:text-secondary transition-colors duration-300">Étudiants</a>
+<a href="#" class="text-gray-300 hover:text-secondary transition-colors duration-300">Salles</a>
+<a href="#" class="text-gray-300 hover:text-secondary transition-colors duration-300">Branches</a>
+</nav>
+<button class="md:hidden text-white w-8 h-8 flex items-center justify-center" id="mobileMenuBtn">
+<i class="ri-menu-line"></i>
+</button>
+</div>
+</div>
+<div class="md:hidden hidden bg-primary border-t border-slate-700" id="mobileMenu">
+<div class="px-6 py-4 space-y-3">
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/873434aa-16e4-4996-8aea-5f1548ffd4b8" data-readdy="true" class="block text-gray-300 hover:text-secondary transition-colors">Tableau de bord</a>
+<a href="#" class="block text-white hover:text-secondary transition-colors">Enseignants</a>
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0f420672-1d54-46f1-81a5-f1e4e3074d02" data-readdy="true" class="block text-gray-300 hover:text-secondary transition-colors">Étudiants</a>
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Salles</a>
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Branches</a>
+</div>
+</div>
+</header>
+<main class="w-full">
+<section class="bg-gradient-to-r from-primary to-secondary text-white py-12">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex items-center justify-between">
+<div>
+<nav class="text-sm mb-4">
+<span class="text-gray-200">Accueil</span>
+<span class="text-gray-200 mx-2">></span>
+<span class="text-white font-medium">Enseignants</span>
+</nav>
+<h2 class="text-3xl font-bold mb-2">Gestion des Enseignants</h2>
+<p class="text-gray-100 max-w-2xl">
+Gérez le personnel enseignant de votre établissement : consulter, ajouter, modifier ou supprimer les informations des enseignants.
+</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-8">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-blue-500">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-gray-600 text-sm font-medium">Total Enseignants</p>
+<p class="text-3xl font-bold text-primary mt-2">89</p>
+<p class="text-green-600 text-sm mt-1">Personnel actif</p>
+</div>
+<div class="w-12 h-12 flex items-center justify-center bg-blue-100 rounded-lg">
+<i class="ri-user-star-fill text-blue-600 text-xl"></i>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-gray-600 text-sm font-medium">Enseignants Actifs</p>
+<p class="text-3xl font-bold text-primary mt-2">86</p>
+<p class="text-green-600 text-sm mt-1">En service</p>
+</div>
+<div class="w-12 h-12 flex items-center justify-center bg-green-100 rounded-lg">
+<i class="ri-user-check-fill text-green-600 text-xl"></i>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-purple-500">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-gray-600 text-sm font-medium">Nouveaux ce mois</p>
+<p class="text-3xl font-bold text-primary mt-2">3</p>
+<p class="text-green-600 text-sm mt-1">Recrutements</p>
+</div>
+<div class="w-12 h-12 flex items-center justify-center bg-purple-100 rounded-lg">
+<i class="ri-user-add-fill text-purple-600 text-xl"></i>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-orange-500">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-gray-600 text-sm font-medium">Matières enseignées</p>
+<p class="text-3xl font-bold text-primary mt-2">24</p>
+<p class="text-gray-500 text-sm mt-1">Disciplines</p>
+</div>
+<div class="w-12 h-12 flex items-center justify-center bg-orange-100 rounded-lg">
+<i class="ri-book-2-fill text-orange-600 text-xl"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-8">
+<div class="max-w-7xl mx-auto px-6">
+<div class="bg-white rounded-xl shadow-md p-6">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+<div class="flex flex-col sm:flex-row gap-4 flex-1">
+<div class="relative flex-1 max-w-md">
+<span class="w-5 h-5 flex items-center justify-center absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+<i class="ri-search-line"></i>
+</span>
+<input type="text" placeholder="Rechercher par nom, prénom ou matière..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent">
+</div>
+<div class="flex gap-2">
+<div class="relative">
+<button class="px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white hover:bg-gray-50 flex items-center gap-2" id="filterMatiere">
+<span>Matière</span>
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-arrow-down-s-line"></i></span>
+</button>
+</div>
+<div class="relative">
+<button class="px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white hover:bg-gray-50 flex items-center gap-2" id="filterStatut">
+<span>Statut</span>
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-arrow-down-s-line"></i></span>
+</button>
+</div>
+<button class="px-4 py-2 text-gray-600 hover:text-gray-800 text-sm">
+Réinitialiser
+</button>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="relative">
+<button class="px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white hover:bg-gray-50 flex items-center gap-2" id="exportBtn">
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-download-line"></i></span>
+<span>Exporter</span>
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-arrow-down-s-line"></i></span>
+</button>
+<div class="absolute right-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-10 hidden" id="exportMenu">
+<div class="py-1">
+<button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2" id="exportExcel">
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-file-excel-line text-green-600"></i></span>
+<span>Exporter en Excel</span>
+</button>
+<button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2" id="exportCSV">
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-file-text-line text-blue-600"></i></span>
+<span>Exporter en CSV</span>
+</button>
+<button class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2" id="exportPDF">
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-file-pdf-line text-red-600"></i></span>
+<span>Exporter en PDF</span>
+</button>
+</div>
+</div>
+</div>
+<button class="bg-secondary hover:bg-cyan-600 text-white px-6 py-2 !rounded-button font-medium transition-colors duration-300 whitespace-nowrap flex items-center gap-2" id="addTeacherBtn">
+<span class="w-5 h-5 flex items-center justify-center"><i class="ri-user-add-line"></i></span>
+<span>Ajouter un Enseignant</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full">
+<thead>
+<tr class="border-b border-gray-200">
+<th class="text-left py-3 px-4 font-medium text-gray-700">Enseignant</th>
+<th class="text-left py-3 px-4 font-medium text-gray-700">Matières</th>
+<th class="text-left py-3 px-4 font-medium text-gray-700">Contact</th>
+<th class="text-left py-3 px-4 font-medium text-gray-700">Statut</th>
+<th class="text-left py-3 px-4 font-medium text-gray-700">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<tr class="hover:bg-gray-50">
+<td class="py-4 px-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold">
+FZ
+</div>
+<div>
+<p class="font-medium text-gray-900">Dr. Fatima Zahra Bennani</p>
+<p class="text-sm text-gray-600">ID: ENS2024001</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Mathématiques</span>
+<span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Statistiques</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<p class="text-sm text-gray-900">f.bennani@ecole.ma</p>
+<p class="text-sm text-gray-600">+212 6 12 34 56 78</p>
+</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full font-medium">Actif</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/c6c56dda-ebc2-4527-bd35-724e3bdc4cc5" data-readdy="true" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded">
+<i class="ri-eye-line"></i>
+</a>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded edit-teacher">
+<i class="ri-edit-line"></i>
+</button>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded delete-teacher">
+<i class="ri-delete-bin-line"></i>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50">
+<td class="py-4 px-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-semibold">
+AB
+</div>
+<div>
+<p class="font-medium text-gray-900">Ahmed Benali</p>
+<p class="text-sm text-gray-600">ID: ENS2024002</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Intelligence Artificielle</span>
+<span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Python</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<p class="text-sm text-gray-900">a.benali@ecole.ma</p>
+<p class="text-sm text-gray-600">+212 6 87 65 43 21</p>
+</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full font-medium">Actif</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/c6c56dda-ebc2-4527-bd35-724e3bdc4cc5" data-readdy="true" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded">
+<i class="ri-eye-line"></i>
+</a>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded edit-teacher">
+<i class="ri-edit-line"></i>
+</button>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded delete-teacher">
+<i class="ri-delete-bin-line"></i>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50">
+<td class="py-4 px-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-semibold">
+LM
+</div>
+<div>
+<p class="font-medium text-gray-900">Laila Moussaoui</p>
+<p class="text-sm text-gray-600">ID: ENS2024003</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Comptabilité</span>
+<span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Finance</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<p class="text-sm text-gray-900">l.moussaoui@ecole.ma</p>
+<p class="text-sm text-gray-600">+212 6 55 44 33 22</p>
+</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full font-medium">Actif</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/c6c56dda-ebc2-4527-bd35-724e3bdc4cc5" data-readdy="true" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded">
+<i class="ri-eye-line"></i>
+</a>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded edit-teacher">
+<i class="ri-edit-line"></i>
+</button>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded delete-teacher">
+<i class="ri-delete-bin-line"></i>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50">
+<td class="py-4 px-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-semibold">
+YH
+</div>
+<div>
+<p class="font-medium text-gray-900">Youssef Hamdi</p>
+<p class="text-sm text-gray-600">ID: ENS2024004</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">Marketing</span>
+<span class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">Communication</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<p class="text-sm text-gray-900">y.hamdi@ecole.ma</p>
+<p class="text-sm text-gray-600">+212 6 99 88 77 66</p>
+</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full font-medium">En congé</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/c6c56dda-ebc2-4527-bd35-724e3bdc4cc5" data-readdy="true" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded">
+<i class="ri-eye-line"></i>
+</a>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded edit-teacher">
+<i class="ri-edit-line"></i>
+</button>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded delete-teacher">
+<i class="ri-delete-bin-line"></i>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50">
+<td class="py-4 px-4">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white font-semibold">
+SF
+</div>
+<div>
+<p class="font-medium text-gray-900">Sarah Farouk</p>
+<p class="text-sm text-gray-600">ID: ENS2024005</p>
+</div>
+</div>
+</td>
+<td class="py-4 px-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-indigo-100 text-indigo-800 text-xs rounded-full">Réseaux</span>
+<span class="px-2 py-1 bg-indigo-100 text-indigo-800 text-xs rounded-full">Sécurité</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<p class="text-sm text-gray-900">s.farouk@ecole.ma</p>
+<p class="text-sm text-gray-600">+212 6 11 22 33 44</p>
+</td>
+<td class="py-4 px-4">
+<span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full font-medium">Actif</span>
+</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2">
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/c6c56dda-ebc2-4527-bd35-724e3bdc4cc5" data-readdy="true" class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded">
+<i class="ri-eye-line"></i>
+</a>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded edit-teacher">
+<i class="ri-edit-line"></i>
+</button>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded delete-teacher">
+<i class="ri-delete-bin-line"></i>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-200">
+<p class="text-sm text-gray-600">Affichage de 1 à 5 sur 89 enseignants</p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50 disabled:opacity-50" disabled>
+Précédent
+</button>
+<button class="px-3 py-1 bg-secondary text-white rounded text-sm">1</button>
+<button class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">2</button>
+<button class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">3</button>
+<button class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">
+Suivant
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<div id="teacherModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+<div class="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+<div class="p-6 border-b border-gray-200">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-semibold text-primary" id="modalTitle">Ajouter un Enseignant</h3>
+<button class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100" id="closeModal">
+<i class="ri-close-line"></i>
+</button>
+</div>
+</div>
+<form class="p-6 space-y-6" id="teacherForm">
+<div>
+<h4 class="text-lg font-medium text-gray-900 mb-4">Informations personnelles</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Nom *</label>
+<input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent" required>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Prénom *</label>
+<input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent" required>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Date de naissance</label>
+<input type="date" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Photo de profil</label>
+<input type="file" accept="image/*" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent">
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-lg font-medium text-gray-900 mb-4">Informations professionnelles</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="md:col-span-2">
+<label class="block text-sm font-medium text-gray-700 mb-2">Matières enseignées *</label>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+<label class="flex items-center space-x-2">
+<input type="checkbox" class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+<span class="text-sm">Mathématiques</span>
+</label>
+<label class="flex items-center space-x-2">
+<input type="checkbox" class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+<span class="text-sm">Informatique</span>
+</label>
+<label class="flex items-center space-x-2">
+<input type="checkbox" class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+<span class="text-sm">Comptabilité</span>
+</label>
+<label class="flex items-center space-x-2">
+<input type="checkbox" class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+<span class="text-sm">Marketing</span>
+</label>
+<label class="flex items-center space-x-2">
+<input type="checkbox" class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+<span class="text-sm">Réseaux</span>
+</label>
+<label class="flex items-center space-x-2">
+<input type="checkbox" class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+<span class="text-sm">Finance</span>
+</label>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Statut</label>
+<div class="space-y-2">
+<label class="flex items-center space-x-2">
+<input type="radio" name="statut" value="actif" class="w-4 h-4 text-secondary border-gray-300 focus:ring-secondary" checked>
+<span class="text-sm">Actif</span>
+</label>
+<label class="flex items-center space-x-2">
+<input type="radio" name="statut" value="conge" class="w-4 h-4 text-secondary border-gray-300 focus:ring-secondary">
+<span class="text-sm">En congé</span>
+</label>
+<label class="flex items-center space-x-2">
+<input type="radio" name="statut" value="inactif" class="w-4 h-4 text-secondary border-gray-300 focus:ring-secondary">
+<span class="text-sm">Inactif</span>
+</label>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Date d'embauche</label>
+<input type="date" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent">
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-lg font-medium text-gray-900 mb-4">Coordonnées</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+<input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent" required>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Téléphone *</label>
+<input type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent" required>
+</div>
+<div class="md:col-span-2">
+<label class="block text-sm font-medium text-gray-700 mb-2">Adresse</label>
+<textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent"></textarea>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-200">
+<button type="button" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 !rounded-button whitespace-nowrap" id="cancelBtn">
+Annuler
+</button>
+<button type="submit" class="bg-secondary hover:bg-cyan-600 text-white px-6 py-2 !rounded-button font-medium transition-colors duration-300 whitespace-nowrap">
+Enregistrer
+</button>
+</div>
+</form>
+</div>
+</div>
+<div id="deleteModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+<div class="bg-white rounded-xl shadow-xl max-w-md w-full">
+<div class="p-6">
+<div class="flex items-center justify-center w-12 h-12 mx-auto bg-red-100 rounded-full mb-4">
+<i class="ri-delete-bin-line text-red-600 text-xl"></i>
+</div>
+<h3 class="text-lg font-semibold text-gray-900 text-center mb-2">Supprimer l'enseignant</h3>
+<p class="text-gray-600 text-center mb-6">Êtes-vous sûr de vouloir supprimer cet enseignant ? Cette action est irréversible.</p>
+<div class="flex items-center justify-center space-x-4">
+<button class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 !rounded-button whitespace-nowrap" id="cancelDeleteBtn">
+Annuler
+</button>
+<button class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 !rounded-button font-medium transition-colors duration-300 whitespace-nowrap" id="confirmDeleteBtn">
+Supprimer
+</button>
+</div>
+</div>
+</div>
+</div>
+<footer class="bg-primary text-white py-12 mt-16">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div>
+<div class="flex items-center space-x-2 mb-4">
+<span class="w-8 h-8 flex items-center justify-center"><i class="ri-graduation-cap-fill text-secondary text-xl"></i></span>
+<h3 class="text-lg font-semibold">Gestion Scolarité</h3>
+</div>
+<p class="text-gray-300 font-roboto text-sm leading-relaxed">
+Solution complète pour la gestion des établissements scolaires.
+Interface moderne, fonctionnalités avancées et facilité d'utilisation.
+</p>
+</div>
+<div>
+<h4 class="font-semibold mb-4">Contact</h4>
+<div class="space-y-2 text-sm font-roboto">
+<p class="flex items-center space-x-2 text-gray-300">
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-mail-line"></i></span>
+<span>contact@gestion-scolarite.ma</span>
+</p>
+<p class="flex items-center space-x-2 text-gray-300">
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-phone-line"></i></span>
+<span>+212 5 22 XX XX XX</span>
+</p>
+<p class="flex items-center space-x-2 text-gray-300">
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-map-pin-line"></i></span>
+<span>Casablanca, Maroc</span>
+</p>
+</div>
+</div>
+<div>
+<h4 class="font-semibold mb-4">Liens utiles</h4>
+<div class="space-y-2 text-sm font-roboto">
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Documentation</a>
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Support technique</a>
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Politique de confidentialité</a>
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Conditions d'utilisation</a>
+</div>
+</div>
+</div>
+<div class="border-t border-slate-700 mt-8 pt-8 text-center">
+<p class="text-gray-400 text-sm font-roboto">
+© 2024 Gestion Scolarité. Tous droits réservés.
+</p>
+</div>
+</div>
+</footer>
+<script id="mobileMenuToggle">
+document.addEventListener('DOMContentLoaded', function() {
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+mobileMenuBtn.addEventListener('click', function() {
+mobileMenu.classList.toggle('hidden');
+});
+});
+</script>
+<script id="modalManagement">
+document.addEventListener('DOMContentLoaded', function() {
+const addTeacherBtn = document.getElementById('addTeacherBtn');
+const teacherModal = document.getElementById('teacherModal');
+const closeModal = document.getElementById('closeModal');
+const cancelBtn = document.getElementById('cancelBtn');
+const modalTitle = document.getElementById('modalTitle');
+const teacherForm = document.getElementById('teacherForm');
+function openModal(isEdit = false) {
+modalTitle.textContent = isEdit ? 'Modifier l\'enseignant' : 'Ajouter un enseignant';
+teacherModal.classList.remove('hidden');
+document.body.style.overflow = 'hidden';
+}
+function closeModalFunc() {
+teacherModal.classList.add('hidden');
+document.body.style.overflow = '';
+teacherForm.reset();
+}
+addTeacherBtn.addEventListener('click', () => openModal(false));
+closeModal.addEventListener('click', closeModalFunc);
+cancelBtn.addEventListener('click', closeModalFunc);
+teacherModal.addEventListener('click', function(e) {
+if (e.target === teacherModal) {
+closeModalFunc();
+}
+});
+document.querySelectorAll('.edit-teacher').forEach(btn => {
+btn.addEventListener('click', () => openModal(true));
+});
+teacherForm.addEventListener('submit', function(e) {
+e.preventDefault();
+closeModalFunc();
+});
+});
+</script>
+<script id="deleteConfirmation">
+document.addEventListener('DOMContentLoaded', function() {
+const deleteModal = document.getElementById('deleteModal');
+const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+function openDeleteModal() {
+deleteModal.classList.remove('hidden');
+document.body.style.overflow = 'hidden';
+}
+function closeDeleteModal() {
+deleteModal.classList.add('hidden');
+document.body.style.overflow = '';
+}
+document.querySelectorAll('.delete-teacher').forEach(btn => {
+btn.addEventListener('click', openDeleteModal);
+});
+cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+confirmDeleteBtn.addEventListener('click', closeDeleteModal);
+deleteModal.addEventListener('click', function(e) {
+if (e.target === deleteModal) {
+closeDeleteModal();
+}
+});
+});
+</script>
+<script id="searchAndFilter">
+document.addEventListener('DOMContentLoaded', function() {
+const searchInput = document.querySelector('input[placeholder*="Rechercher"]');
+const tableRows = document.querySelectorAll('tbody tr');
+searchInput.addEventListener('input', function() {
+const searchTerm = this.value.toLowerCase();
+tableRows.forEach(row => {
+const teacherName = row.querySelector('p.font-medium').textContent.toLowerCase();
+const subjects = row.querySelectorAll('.bg-blue-100, .bg-purple-100, .bg-green-100, .bg-orange-100, .bg-indigo-100');
+let subjectText = '';
+subjects.forEach(subject => {
+subjectText += subject.textContent.toLowerCase() + ' ';
+});
+if (teacherName.includes(searchTerm) || subjectText.includes(searchTerm)) {
+row.style.display = '';
+} else {
+row.style.display = 'none';
+}
+});
+});
+});
+</script>
+<script id="exportFunctionality">
+document.addEventListener('DOMContentLoaded', function() {
+const exportBtn = document.getElementById('exportBtn');
+const exportMenu = document.getElementById('exportMenu');
+const exportExcel = document.getElementById('exportExcel');
+const exportCSV = document.getElementById('exportCSV');
+const exportPDF = document.getElementById('exportPDF');
+function toggleExportMenu() {
+exportMenu.classList.toggle('hidden');
+}
+function closeExportMenu() {
+exportMenu.classList.add('hidden');
+}
+function getTeachersData() {
+const teachers = [];
+const tableRows = document.querySelectorAll('tbody tr');
+tableRows.forEach(row => {
+const name = row.querySelector('p.font-medium').textContent;
+const id = row.querySelector('p.text-sm.text-gray-600').textContent;
+const email = row.querySelector('td:nth-child(3) p.text-sm.text-gray-900').textContent;
+const phone = row.querySelector('td:nth-child(3) p.text-sm.text-gray-600').textContent;
+const status = row.querySelector('td:nth-child(4) span').textContent;
+const subjects = [];
+row.querySelectorAll('td:nth-child(2) span').forEach(span => {
+subjects.push(span.textContent);
+});
+teachers.push({
+name,
+id,
+email,
+phone,
+status,
+subjects: subjects.join(', ')
+});
+});
+return teachers;
+}
+function downloadFile(content, filename, type) {
+const blob = new Blob([content], { type });
+const url = window.URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = filename;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+window.URL.revokeObjectURL(url);
+}
+function exportToCSV() {
+const teachers = getTeachersData();
+let csv = 'Nom,ID,Email,Téléphone,Statut,Matières\n';
+teachers.forEach(teacher => {
+csv += `"${teacher.name}","${teacher.id}","${teacher.email}","${teacher.phone}","${teacher.status}","${teacher.subjects}"\n`;
+});
+downloadFile(csv, 'enseignants.csv', 'text/csv');
+}
+function exportToExcel() {
+const teachers = getTeachersData();
+let html = `
+<table>
+<tr>
+<th>Nom</th>
+<th>ID</th>
+<th>Email</th>
+<th>Téléphone</th>
+<th>Statut</th>
+<th>Matières</th>
+</tr>`;
+teachers.forEach(teacher => {
+html += `
+<tr>
+<td>${teacher.name}</td>
+<td>${teacher.id}</td>
+<td>${teacher.email}</td>
+<td>${teacher.phone}</td>
+<td>${teacher.status}</td>
+<td>${teacher.subjects}</td>
+</tr>`;
+});
+html += '</table>';
+downloadFile(html, 'enseignants.xls', 'application/vnd.ms-excel');
+}
+function exportToPDF() {
+const teachers = getTeachersData();
+let content = 'Liste des Enseignants\n\n';
+teachers.forEach(teacher => {
+content += `Nom: ${teacher.name}\n`;
+content += `ID: ${teacher.id}\n`;
+content += `Email: ${teacher.email}\n`;
+content += `Téléphone: ${teacher.phone}\n`;
+content += `Statut: ${teacher.status}\n`;
+content += `Matières: ${teacher.subjects}\n\n`;
+});
+downloadFile(content, 'enseignants.txt', 'text/plain');
+}
+exportBtn.addEventListener('click', function(e) {
+e.stopPropagation();
+toggleExportMenu();
+});
+exportExcel.addEventListener('click', function() {
+exportToExcel();
+closeExportMenu();
+});
+exportCSV.addEventListener('click', function() {
+exportToCSV();
+closeExportMenu();
+});
+exportPDF.addEventListener('click', function() {
+exportToPDF();
+closeExportMenu();
+});
+document.addEventListener('click', function(e) {
+if (!exportBtn.contains(e.target) && !exportMenu.contains(e.target)) {
+closeExportMenu();
+}
+});
+});
+</script>
+</body>
+</html>

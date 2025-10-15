@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil d'Amina Mouhib - Gestion Scolarité</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<style>
+:where([class^="ri-"])::before {
+content: "\f3c2";
+}
+</style>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#1e293b',
+secondary: '#06b6d4'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+},
+fontFamily: {
+'poppins': ['Poppins', 'sans-serif'],
+'roboto': ['Roboto', 'sans-serif']
+}
+}
+}
+}
+</script>
+</head>
+<body class="bg-gray-50 font-poppins min-h-screen">
+<header class="bg-primary shadow-lg sticky top-0 z-50">
+<div class="w-full px-6 py-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<div class="text-2xl font-bold text-white">
+<span class="w-8 h-8 flex items-center justify-center"><i class="ri-graduation-cap-fill text-secondary"></i></span>
+</div>
+<h1 class="text-xl font-semibold text-white">Gestion Scolarité</h1>
+</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/873434aa-16e4-4996-8aea-5f1548ffd4b8" data-readdy="true" class="text-gray-300 hover:text-secondary transition-colors duration-300">Tableau de bord</a>
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/d5202888-81c5-4403-853e-b0c2a2196e74" data-readdy="true" class="text-gray-300 hover:text-secondary transition-colors duration-300">Enseignants</a>
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0f420672-1d54-46f1-81a5-f1e4e3074d02" data-readdy="true" class="text-white hover:text-secondary transition-colors duration-300 border-b-2 border-secondary pb-1">Étudiants</a>
+<a href="#" class="text-gray-300 hover:text-secondary transition-colors duration-300">Salles</a>
+<a href="#" class="text-gray-300 hover:text-secondary transition-colors duration-300">Branches</a>
+</nav>
+<button class="md:hidden text-white w-8 h-8 flex items-center justify-center" id="mobileMenuBtn">
+<i class="ri-menu-line"></i>
+</button>
+</div>
+</div>
+<div class="md:hidden hidden bg-primary border-t border-slate-700" id="mobileMenu">
+<div class="px-6 py-4 space-y-3">
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/873434aa-16e4-4996-8aea-5f1548ffd4b8" data-readdy="true" class="block text-gray-300 hover:text-secondary transition-colors">Tableau de bord</a>
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/d5202888-81c5-4403-853e-b0c2a2196e74" data-readdy="true" class="block text-gray-300 hover:text-secondary transition-colors">Enseignants</a>
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0f420672-1d54-46f1-81a5-f1e4e3074d02" data-readdy="true" class="block text-white hover:text-secondary transition-colors">Étudiants</a>
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Salles</a>
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Branches</a>
+</div>
+</div>
+</header>
+
+<main class="w-full">
+<section class="bg-gradient-to-r from-primary to-secondary text-white py-12">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex items-center justify-between">
+<div class="flex-1">
+<nav class="text-sm mb-4">
+<span class="text-gray-200">Accueil</span>
+<span class="text-gray-200 mx-2">></span>
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0f420672-1d54-46f1-81a5-f1e4e3074d02" data-readdy="true" class="text-gray-200 hover:text-white transition-colors">Étudiants</a>
+<span class="text-gray-200 mx-2">></span>
+<span class="text-white font-medium">Profil d'Amina</span>
+</nav>
+<div class="flex items-center space-x-6">
+<div class="w-20 h-20 bg-white rounded-full flex items-center justify-center text-primary font-bold text-2xl shadow-lg">
+AM
+</div>
+<div>
+<h2 class="text-3xl font-bold mb-2">Amina Mouhib</h2>
+<p class="text-gray-100 mb-2">ID : ETU2024001</p>
+<span class="px-3 py-1 bg-green-500 text-white text-sm rounded-full font-medium">Actif</span>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0f420672-1d54-46f1-81a5-f1e4e3074d02" data-readdy="true" class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-2 !rounded-button transition-colors duration-300 whitespace-nowrap flex items-center gap-2">
+<span class="w-5 h-5 flex items-center justify-center"><i class="ri-arrow-left-line"></i></span>
+<span>Retour à la liste</span>
+</a>
+<button class="bg-white text-primary px-4 py-2 !rounded-button font-medium hover:bg-gray-100 transition-colors duration-300 whitespace-nowrap flex items-center gap-2">
+<span class="w-5 h-5 flex items-center justify-center"><i class="ri-edit-line"></i></span>
+<span>Modifier</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="py-8">
+<div class="max-w-7xl mx-auto px-6">
+<div class="bg-white rounded-xl shadow-md">
+<div class="border-b border-gray-200">
+<nav class="flex space-x-8 px-6" id="tabNavigation">
+<button class="py-4 px-1 border-b-2 border-secondary text-secondary font-medium text-sm whitespace-nowrap tab-btn active" data-tab="general">
+Informations générales
+</button>
+<button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm whitespace-nowrap tab-btn" data-tab="academic">
+Académique
+</button>
+<button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm whitespace-nowrap tab-btn" data-tab="contact">
+Coordonnées
+</button>
+<button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm whitespace-nowrap tab-btn" data-tab="history">
+Historique
+</button>
+<button class="py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm whitespace-nowrap tab-btn" data-tab="attendance">
+Présence
+</button>
+</nav>
+</div>
+
+<div class="p-6">
+<div id="general" class="tab-content">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="space-y-6">
+<div class="bg-gray-50 rounded-xl p-6">
+<h3 class="text-lg font-semibold text-primary mb-4">Informations personnelles</h3>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="text-gray-600">Date de naissance :</span>
+<span class="font-medium">15 mars 2002</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">Lieu de naissance :</span>
+<span class="font-medium">Casablanca, Maroc</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">Nationalité :</span>
+<span class="font-medium">Marocaine</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">Situation familiale :</span>
+<span class="font-medium">Célibataire</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">CIN :</span>
+<span class="font-medium">KB123456</span>
+</div>
+</div>
+</div>
+<div class="bg-gray-50 rounded-xl p-6 text-center">
+<img src="https://readdy.ai/api/search-image?query=Professional%20headshot%20portrait%20of%20a%20young%20Moroccan%20woman%20student%20with%20hijab%2C%20smiling%20confidently%2C%20clean%20white%20background%2C%20high%20quality%20photography%2C%20natural%20lighting%2C%20university%20student%20appearance&width=300&height=400&seq=amina_profile&orientation=portrait" alt="Photo d'Amina Mouhib" class="w-48 h-64 object-cover object-top rounded-lg mx-auto mb-4">
+<p class="text-sm text-gray-600">Photo de profil officielle</p>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-gray-50 rounded-xl p-6">
+<h3 class="text-lg font-semibold text-primary mb-4">Informations académiques</h3>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="text-gray-600">Niveau actuel :</span>
+<span class="font-medium">2ème année</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">Filière :</span>
+<span class="font-medium">Informatique</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">Année d'inscription :</span>
+<span class="font-medium">2023-2024</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">Statut académique :</span>
+<span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full font-medium">Admise</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">Moyenne générale :</span>
+<span class="font-medium text-green-600">16.75/20</span>
+</div>
+</div>
+</div>
+<div class="bg-gray-50 rounded-xl p-6">
+<h3 class="text-lg font-semibold text-primary mb-4">Statistiques rapides</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="text-center">
+<div class="text-2xl font-bold text-secondary">95%</div>
+<div class="text-sm text-gray-600">Taux de présence</div>
+</div>
+<div class="text-center">
+<div class="text-2xl font-bold text-green-600">18</div>
+<div class="text-sm text-gray-600">Matières validées</div>
+</div>
+<div class="text-center">
+<div class="text-2xl font-bold text-blue-600">2</div>
+<div class="text-sm text-gray-600">Années d'études</div>
+</div>
+<div class="text-center">
+<div class="text-2xl font-bold text-purple-600">3</div>
+<div class="text-sm text-gray-600">Projets réalisés</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="academic" class="tab-content hidden">
+<div class="space-y-8">
+<div>
+<h3 class="text-lg font-semibold text-primary mb-4">Notes par matière - Semestre actuel</h3>
+<div class="bg-gray-50 rounded-xl overflow-hidden">
+<table class="w-full">
+<thead class="bg-gray-100">
+<tr>
+<th class="text-left py-3 px-4 font-medium text-gray-700">Matière</th>
+<th class="text-left py-3 px-4 font-medium text-gray-700">Note</th>
+<th class="text-left py-3 px-4 font-medium text-gray-700">Coefficient</th>
+<th class="text-left py-3 px-4 font-medium text-gray-700">Remarques</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200">
+<tr>
+<td class="py-3 px-4 font-medium">Programmation Java</td>
+<td class="py-3 px-4"><span class="text-green-600 font-semibold">18/20</span></td>
+<td class="py-3 px-4">3</td>
+<td class="py-3 px-4 text-sm text-gray-600">Excellent travail</td>
+</tr>
+<tr>
+<td class="py-3 px-4 font-medium">Base de données</td>
+<td class="py-3 px-4"><span class="text-green-600 font-semibold">17/20</span></td>
+<td class="py-3 px-4">3</td>
+<td class="py-3 px-4 text-sm text-gray-600">Très bon niveau</td>
+</tr>
+<tr>
+<td class="py-3 px-4 font-medium">Réseaux informatiques</td>
+<td class="py-3 px-4"><span class="text-blue-600 font-semibold">15/20</span></td>
+<td class="py-3 px-4">2</td>
+<td class="py-3 px-4 text-sm text-gray-600">Bon travail</td>
+</tr>
+<tr>
+<td class="py-3 px-4 font-medium">Mathématiques appliquées</td>
+<td class="py-3 px-4"><span class="text-green-600 font-semibold">16/20</span></td>
+<td class="py-3 px-4">2</td>
+<td class="py-3 px-4 text-sm text-gray-600">Très satisfaisant</td>
+</tr>
+<tr>
+<td class="py-3 px-4 font-medium">Anglais technique</td>
+<td class="py-3 px-4"><span class="text-green-600 font-semibold">19/20</span></td>
+<td class="py-3 px-4">1</td>
+<td class="py-3 px-4 text-sm text-gray-600">Excellent niveau</td>
+</tr>
+<tr>
+<td class="py-3 px-4 font-medium">Gestion de projet</td>
+<td class="py-3 px-4"><span class="text-blue-600 font-semibold">14/20</span></td>
+<td class="py-3 px-4">2</td>
+<td class="py-3 px-4 text-sm text-gray-600">Peut mieux faire</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-primary mb-4">Bulletins scolaires</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="bg-gray-50 rounded-xl p-4 hover:bg-gray-100 transition-colors cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<span class="font-medium">Semestre 1 - 2024</span>
+<span class="w-6 h-6 flex items-center justify-center"><i class="ri-download-line text-secondary"></i></span>
+</div>
+<p class="text-sm text-gray-600 mb-2">Moyenne : 16.8/20</p>
+<p class="text-xs text-gray-500">Téléchargé le 15/02/2024</p>
+</div>
+<div class="bg-gray-50 rounded-xl p-4 hover:bg-gray-100 transition-colors cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<span class="font-medium">Semestre 2 - 2023</span>
+<span class="w-6 h-6 flex items-center justify-center"><i class="ri-download-line text-secondary"></i></span>
+</div>
+<p class="text-sm text-gray-600 mb-2">Moyenne : 16.5/20</p>
+<p class="text-xs text-gray-500">Téléchargé le 20/07/2023</p>
+</div>
+<div class="bg-gray-50 rounded-xl p-4 hover:bg-gray-100 transition-colors cursor-pointer">
+<div class="flex items-center justify-between mb-2">
+<span class="font-medium">Semestre 1 - 2023</span>
+<span class="w-6 h-6 flex items-center justify-center"><i class="ri-download-line text-secondary"></i></span>
+</div>
+<p class="text-sm text-gray-600 mb-2">Moyenne : 17.2/20</p>
+<p class="text-xs text-gray-500">Téléchargé le 15/02/2023</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="contact" class="tab-content hidden">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="space-y-6">
+<div class="bg-gray-50 rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-semibold text-primary">Coordonnées personnelles</h3>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-secondary rounded">
+<i class="ri-edit-line"></i>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center space-x-3">
+<span class="w-5 h-5 flex items-center justify-center text-gray-500"><i class="ri-mail-line"></i></span>
+<span>a.mouhib@etudiant.ma</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="w-5 h-5 flex items-center justify-center text-gray-500"><i class="ri-phone-line"></i></span>
+<span>+212 6 12 34 56 78</span>
+</div>
+<div class="flex items-start space-x-3">
+<span class="w-5 h-5 flex items-center justify-center text-gray-500 mt-1"><i class="ri-map-pin-line"></i></span>
+<span>Résidence Al Manar, Apt 15<br>Hay Riad, Rabat 10100<br>Maroc</span>
+</div>
+</div>
+</div>
+<div class="bg-gray-50 rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-semibold text-primary">Informations d'urgence</h3>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-secondary rounded">
+<i class="ri-edit-line"></i>
+</button>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="text-gray-600">Contact d'urgence :</span>
+<span class="font-medium">Dr. Rachid Mouhib</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">Relation :</span>
+<span class="font-medium">Père</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">Téléphone :</span>
+<span class="font-medium">+212 6 98 76 54 32</span>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="bg-gray-50 rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-semibold text-primary">Coordonnées des parents</h3>
+<button class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-secondary rounded">
+<i class="ri-edit-line"></i>
+</button>
+</div>
+<div class="space-y-6">
+<div>
+<h4 class="font-medium text-gray-900 mb-2">Père</h4>
+<div class="space-y-2 text-sm">
+<p><span class="text-gray-600">Nom :</span> Dr. Rachid Mouhib</p>
+<p><span class="text-gray-600">Profession :</span> Médecin</p>
+<p><span class="text-gray-600">Téléphone :</span> +212 6 98 76 54 32</p>
+<p><span class="text-gray-600">Email :</span> r.mouhib@gmail.com</p>
+</div>
+</div>
+<div>
+<h4 class="font-medium text-gray-900 mb-2">Mère</h4>
+<div class="space-y-2 text-sm">
+<p><span class="text-gray-600">Nom :</span> Fatima Benali</p>
+<p><span class="text-gray-600">Profession :</span> Enseignante</p>
+<p><span class="text-gray-600">Téléphone :</span> +212 6 87 65 43 21</p>
+<p><span class="text-gray-600">Email :</span> f.benali@education.ma</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-gray-50 rounded-xl p-6">
+<h3 class="text-lg font-semibold text-primary mb-4">Informations bancaires</h3>
+<div class="space-y-4">
+<div class="flex justify-between">
+<span class="text-gray-600">Banque :</span>
+<span class="font-medium">Attijariwafa Bank</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">RIB :</span>
+<span class="font-medium">007 780 0000123456789 12</span>
+</div>
+<div class="flex justify-between">
+<span class="text-gray-600">Titulaire :</span>
+<span class="font-medium">Amina Mouhib</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="history" class="tab-content hidden">
+<h3 class="text-lg font-semibold text-primary mb-6">Historique des inscriptions et événements</h3>
+<div class="relative">
+<div class="absolute left-4 top-0 bottom-0 w-0.5 bg-gray-300"></div>
+<div class="space-y-8">
+<div class="relative flex items-start space-x-4">
+<div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white text-sm font-medium relative z-10">
+<i class="ri-graduation-cap-line"></i>
+</div>
+<div class="flex-1 bg-gray-50 rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<h4 class="font-medium text-gray-900">Inscription en 2ème année Informatique</h4>
+<span class="text-sm text-gray-500">15 septembre 2024</span>
+</div>
+<p class="text-sm text-gray-600">Passage en 2ème année avec mention Très Bien. Moyenne générale : 16.75/20</p>
+</div>
+</div>
+<div class="relative flex items-start space-x-4">
+<div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white text-sm font-medium relative z-10">
+<i class="ri-trophy-line"></i>
+</div>
+<div class="flex-1 bg-gray-50 rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<h4 class="font-medium text-gray-900">Validation de la 1ère année</h4>
+<span class="text-sm text-gray-500">20 juin 2024</span>
+</div>
+<p class="text-sm text-gray-600">Validation réussie de la première année avec mention Très Bien. Classée 3ème de sa promotion.</p>
+</div>
+</div>
+<div class="relative flex items-start space-x-4">
+<div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white text-sm font-medium relative z-10">
+<i class="ri-award-line"></i>
+</div>
+<div class="flex-1 bg-gray-50 rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<h4 class="font-medium text-gray-900">Prix d'excellence en Programmation</h4>
+<span class="text-sm text-gray-500">15 mai 2024</span>
+</div>
+<p class="text-sm text-gray-600">Récompensée pour son projet de développement d'application mobile. Note obtenue : 19/20</p>
+</div>
+</div>
+<div class="relative flex items-start space-x-4">
+<div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm font-medium relative z-10">
+<i class="ri-user-add-line"></i>
+</div>
+<div class="flex-1 bg-gray-50 rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<h4 class="font-medium text-gray-900">Première inscription</h4>
+<span class="text-sm text-gray-500">10 septembre 2023</span>
+</div>
+<p class="text-sm text-gray-600">Inscription initiale en 1ère année Informatique. Dossier d'admission accepté avec mention.</p>
+</div>
+</div>
+<div class="relative flex items-start space-x-4">
+<div class="w-8 h-8 bg-gray-400 rounded-full flex items-center justify-center text-white text-sm font-medium relative z-10">
+<i class="ri-file-text-line"></i>
+</div>
+<div class="flex-1 bg-gray-50 rounded-xl p-4">
+<div class="flex items-center justify-between mb-2">
+<h4 class="font-medium text-gray-900">Dépôt du dossier d'admission</h4>
+<span class="text-sm text-gray-500">25 juillet 2023</span>
+</div>
+<p class="text-sm text-gray-600">Soumission du dossier complet d'admission avec baccalauréat scientifique mention Très Bien.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="attendance" class="tab-content hidden">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<div class="space-y-6">
+<div class="bg-gray-50 rounded-xl p-6">
+<h3 class="text-lg font-semibold text-primary mb-4">Statistiques de présence</h3>
+<div class="grid grid-cols-2 gap-4 mb-6">
+<div class="text-center">
+<div class="text-3xl font-bold text-green-600 mb-1">95%</div>
+<div class="text-sm text-gray-600">Taux global</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-bold text-blue-600 mb-1">142</div>
+<div class="text-sm text-gray-600">Heures présentes</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-bold text-orange-600 mb-1">8</div>
+<div class="text-sm text-gray-600">Heures absentes</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-bold text-purple-600 mb-1">2</div>
+<div class="text-sm text-gray-600">Retards</div>
+</div>
+</div>
+<div id="attendanceChart" class="h-64"></div>
+</div>
+<div class="bg-gray-50 rounded-xl p-6">
+<h3 class="text-lg font-semibold text-primary mb-4">Présence par matière</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Programmation Java</span>
+<div class="flex items-center space-x-2">
+<div class="w-24 bg-gray-200 rounded-full h-2">
+<div class="bg-green-500 h-2 rounded-full" style="width: 98%"></div>
+</div>
+<span class="text-sm text-gray-600">98%</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Base de données</span>
+<div class="flex items-center space-x-2">
+<div class="w-24 bg-gray-200 rounded-full h-2">
+<div class="bg-green-500 h-2 rounded-full" style="width: 96%"></div>
+</div>
+<span class="text-sm text-gray-600">96%</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Réseaux informatiques</span>
+<div class="flex items-center space-x-2">
+<div class="w-24 bg-gray-200 rounded-full h-2">
+<div class="bg-yellow-500 h-2 rounded-full" style="width: 92%"></div>
+</div>
+<span class="text-sm text-gray-600">92%</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Mathématiques</span>
+<div class="flex items-center space-x-2">
+<div class="w-24 bg-gray-200 rounded-full h-2">
+<div class="bg-green-500 h-2 rounded-full" style="width: 94%"></div>
+</div>
+<span class="text-sm text-gray-600">94%</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Anglais technique</span>
+<div class="flex items-center space-x-2">
+<div class="w-24 bg-gray-200 rounded-full h-2">
+<div class="bg-green-500 h-2 rounded-full" style="width: 100%"></div>
+</div>
+<span class="text-sm text-gray-600">100%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-gray-50 rounded-xl p-6">
+<h3 class="text-lg font-semibold text-primary mb-4">Calendrier de présence - Octobre 2024</h3>
+<div class="grid grid-cols-7 gap-1 text-center text-sm">
+<div class="font-medium text-gray-600 py-2">L</div>
+<div class="font-medium text-gray-600 py-2">M</div>
+<div class="font-medium text-gray-600 py-2">M</div>
+<div class="font-medium text-gray-600 py-2">J</div>
+<div class="font-medium text-gray-600 py-2">V</div>
+<div class="font-medium text-gray-600 py-2">S</div>
+<div class="font-medium text-gray-600 py-2">D</div>
+<div class="py-2"></div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">1</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">2</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">3</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">4</div>
+<div class="py-2 text-gray-400">5</div>
+<div class="py-2 text-gray-400">6</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">7</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">8</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">9</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">10</div>
+<div class="w-8 h-8 bg-red-500 text-white rounded flex items-center justify-center">11</div>
+<div class="py-2 text-gray-400">12</div>
+<div class="py-2 text-gray-400">13</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">14</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">15</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">16</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">17</div>
+<div class="w-8 h-8 bg-yellow-500 text-white rounded flex items-center justify-center">18</div>
+<div class="py-2 text-gray-400">19</div>
+<div class="py-2 text-gray-400">20</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">21</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">22</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">23</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">24</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">25</div>
+<div class="py-2 text-gray-400">26</div>
+<div class="py-2 text-gray-400">27</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">28</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">29</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">30</div>
+<div class="w-8 h-8 bg-green-500 text-white rounded flex items-center justify-center">31</div>
+</div>
+<div class="flex items-center justify-center space-x-6 mt-4 text-xs">
+<div class="flex items-center space-x-1">
+<div class="w-3 h-3 bg-green-500 rounded"></div>
+<span>Présent</span>
+</div>
+<div class="flex items-center space-x-1">
+<div class="w-3 h-3 bg-red-500 rounded"></div>
+<span>Absent</span>
+</div>
+<div class="flex items-center space-x-1">
+<div class="w-3 h-3 bg-yellow-500 rounded"></div>
+<span>Retard</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="fixed bottom-6 right-6 flex flex-col space-y-3">
+<button class="w-12 h-12 bg-secondary text-white rounded-full shadow-lg hover:bg-cyan-600 transition-colors duration-300 flex items-center justify-center" title="Imprimer le profil">
+<i class="ri-printer-line"></i>
+</button>
+<button class="w-12 h-12 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-300 flex items-center justify-center" title="Exporter en PDF">
+<i class="ri-file-pdf-line"></i>
+</button>
+<button class="w-12 h-12 bg-green-600 text-white rounded-full shadow-lg hover:bg-green-700 transition-colors duration-300 flex items-center justify-center" title="Envoyer par email">
+<i class="ri-mail-send-line"></i>
+</button>
+</div>
+</section>
+</main>
+
+<footer class="bg-primary text-white py-12 mt-16">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div>
+<div class="flex items-center space-x-2 mb-4">
+<span class="w-8 h-8 flex items-center justify-center"><i class="ri-graduation-cap-fill text-secondary text-xl"></i></span>
+<h3 class="text-lg font-semibold">Gestion Scolarité</h3>
+</div>
+<p class="text-gray-300 font-roboto text-sm leading-relaxed">
+Solution complète pour la gestion des établissements scolaires.
+Interface moderne, fonctionnalités avancées et facilité d'utilisation.
+</p>
+</div>
+<div>
+<h4 class="font-semibold mb-4">Contact</h4>
+<div class="space-y-2 text-sm font-roboto">
+<p class="flex items-center space-x-2 text-gray-300">
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-mail-line"></i></span>
+<span>contact@gestion-scolarite.ma</span>
+</p>
+<p class="flex items-center space-x-2 text-gray-300">
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-phone-line"></i></span>
+<span>+212 5 22 XX XX XX</span>
+</p>
+<p class="flex items-center space-x-2 text-gray-300">
+<span class="w-4 h-4 flex items-center justify-center"><i class="ri-map-pin-line"></i></span>
+<span>Casablanca, Maroc</span>
+</p>
+</div>
+</div>
+<div>
+<h4 class="font-semibold mb-4">Liens utiles</h4>
+<div class="space-y-2 text-sm font-roboto">
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Documentation</a>
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Support technique</a>
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Politique de confidentialité</a>
+<a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Conditions d'utilisation</a>
+</div>
+</div>
+</div>
+<div class="border-t border-slate-700 mt-8 pt-8 text-center">
+<p class="text-gray-400 text-sm font-roboto">
+© 2024 Gestion Scolarité. Tous droits réservés.
+</p>
+</div>
+</div>
+</footer>
+
+<script id="mobileMenuToggle">
+document.addEventListener('DOMContentLoaded', function() {
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+mobileMenuBtn.addEventListener('click', function() {
+mobileMenu.classList.toggle('hidden');
+});
+});
+</script>
+
+<script id="tabNavigation">
+document.addEventListener('DOMContentLoaded', function() {
+const tabButtons = document.querySelectorAll('.tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
+function switchTab(targetTab) {
+tabButtons.forEach(btn => {
+btn.classList.remove('active', 'border-secondary', 'text-secondary');
+btn.classList.add('border-transparent', 'text-gray-500');
+});
+tabContents.forEach(content => {
+content.classList.add('hidden');
+});
+const activeButton = document.querySelector(`[data-tab="${targetTab}"]`);
+const activeContent = document.getElementById(targetTab);
+if (activeButton && activeContent) {
+activeButton.classList.add('active', 'border-secondary', 'text-secondary');
+activeButton.classList.remove('border-transparent', 'text-gray-500');
+activeContent.classList.remove('hidden');
+}
+}
+tabButtons.forEach(button => {
+button.addEventListener('click', function() {
+const targetTab = this.getAttribute('data-tab');
+switchTab(targetTab);
+});
+});
+});
+</script>
+
+<script id="attendanceChart">
+document.addEventListener('DOMContentLoaded', function() {
+const chartDom = document.getElementById('attendanceChart');
+if (chartDom) {
+const myChart = echarts.init(chartDom);
+const option = {
+animation: false,
+tooltip: {
+trigger: 'item',
+backgroundColor: 'rgba(255, 255, 255, 0.9)',
+textStyle: {
+color: '#1f2937'
+}
+},
+series: [
+{
+type: 'pie',
+radius: ['40%', '70%'],
+center: ['50%', '50%'],
+data: [
+{ value: 95, name: 'Présent', itemStyle: { color: 'rgba(87, 181, 231, 1)' } },
+{ value: 3, name: 'Absent justifié', itemStyle: { color: 'rgba(141, 211, 199, 1)' } },
+{ value: 2, name: 'Absent non justifié', itemStyle: { color: 'rgba(252, 141, 98, 1)' } }
+],
+emphasis: {
+itemStyle: {
+shadowBlur: 10,
+shadowOffsetX: 0,
+shadowColor: 'rgba(0, 0, 0, 0.5)'
+}
+},
+itemStyle: {
+borderRadius: 4
+}
+}
+],
+grid: {
+top: 0,
+left: 0,
+right: 0,
+bottom: 0
+}
+};
+myChart.setOption(option);
+}
+});
+</script>
+
+</body>
+</html>
