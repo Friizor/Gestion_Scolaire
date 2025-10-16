@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Scolarité - Étudiants</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e293b',
+                        secondary: '#06b6d4'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'roboto': ['Roboto', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 font-poppins min-h-screen">
+    <header class="bg-primary shadow-lg sticky top-0 z-50">
+        <div class="w-full px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="text-2xl font-bold text-white">
+                        <span class="w-8 h-8 flex items-center justify-center"><i
+                                class="ri-graduation-cap-fill text-secondary"></i></span>
+                    </div>
+                    <h1 class="text-xl font-semibold text-white">Gestion Scolarité</h1>
+                </div>
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/873434aa-16e4-4996-8aea-5f1548ffd4b8"
+                        data-readdy="true"
+                        class="text-gray-300 hover:text-secondary transition-colors duration-300">Tableau de bord</a>
+                    <a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/d5202888-81c5-4403-853e-b0c2a2196e74"
+                        data-readdy="true"
+                        class="text-gray-300 hover:text-secondary transition-colors duration-300">Enseignants</a>
+                    <a href="#"
+                        class="text-white hover:text-secondary transition-colors duration-300 border-b-2 border-secondary pb-1">Étudiants</a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors duration-300">Salles</a>
+                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors duration-300">Branches</a>
+                </nav>
+                <button class="md:hidden text-white w-8 h-8 flex items-center justify-center" id="mobileMenuBtn">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+        </div>
+        <div class="md:hidden hidden bg-primary border-t border-slate-700" id="mobileMenu">
+            <div class="px-6 py-4 space-y-3">
+                <a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/873434aa-16e4-4996-8aea-5f1548ffd4b8"
+                    data-readdy="true" class="block text-gray-300 hover:text-secondary transition-colors">Tableau de
+                    bord</a>
+                <a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/d5202888-81c5-4403-853e-b0c2a2196e74"
+                    data-readdy="true"
+                    class="block text-gray-300 hover:text-secondary transition-colors">Enseignants</a>
+                <a href="#" class="block text-white hover:text-secondary transition-colors">Étudiants</a>
+                <a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Salles</a>
+                <a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Branches</a>
+            </div>
+        </div>
+    </header>
+    <main class="w-full">
+        <section class="bg-gradient-to-r from-primary to-secondary text-white py-12">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <nav class="text-sm mb-4">
+                            <span class="text-gray-200">Accueil</span>
+                            <span class="text-gray-200 mx-2">></span>
+                            <span class="text-white font-medium">Étudiants</span>
+                        </nav>
+                        <h2 class="text-3xl font-bold mb-2">Gestion des Étudiants</h2>
+                        <p class="text-gray-100 max-w-2xl">
+                            Gérez les étudiants de votre établissement : consulter, ajouter, modifier ou supprimer les
+                            informations des élèves et suivre leur parcours académique.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-8">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-blue-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Total Étudiants</p>
+                                <p class="text-3xl font-bold text-primary mt-2">1,247</p>
+                                <p class="text-green-600 text-sm mt-1">Inscrits actifs</p>
+                            </div>
+                            <div class="w-12 h-12 flex items-center justify-center bg-blue-100 rounded-lg">
+                                <i class="ri-user-3-fill text-blue-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-green-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Étudiants Actifs</p>
+                                <p class="text-3xl font-bold text-primary mt-2">1,198</p>
+                                <p class="text-green-600 text-sm mt-1">En cours d'études</p>
+                            </div>
+                            <div class="w-12 h-12 flex items-center justify-center bg-green-100 rounded-lg">
+                                <i class="ri-user-check-fill text-green-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-purple-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Nouveaux Inscrits</p>
+                                <p class="text-3xl font-bold text-primary mt-2">42</p>
+                                <p class="text-green-600 text-sm mt-1">Ce mois-ci</p>
+                            </div>
+                            <div class="w-12 h-12 flex items-center justify-center bg-purple-100 rounded-lg">
+                                <i class="ri-user-add-fill text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-md p-6 border-l-4 border-orange-500">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Classes</p>
+                                <p class="text-3xl font-bold text-primary mt-2">18</p>
+                                <p class="text-gray-500 text-sm mt-1">Niveaux actifs</p>
+                            </div>
+                            <div class="w-12 h-12 flex items-center justify-center bg-orange-100 rounded-lg">
+                                <i class="ri-school-fill text-orange-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-8">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+                        <div class="flex flex-col sm:flex-row gap-4 flex-1">
+                            <div class="relative flex-1 max-w-md">
+                                <span
+                                    class="w-5 h-5 flex items-center justify-center absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                                    <i class="ri-search-line"></i>
+                                </span>
+                                <input type="text" placeholder="Rechercher par nom, classe ou contact..."
+                                    class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent">
+                            </div>
+                            <div class="flex gap-2">
+                                <div class="relative">
+                                    <button
+                                        class="px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white hover:bg-gray-50 flex items-center gap-2"
+                                        id="filterClasse">
+                                        <span>Classe</span>
+                                        <span class="w-4 h-4 flex items-center justify-center"><i
+                                                class="ri-arrow-down-s-line"></i></span>
+                                    </button>
+                                </div>
+                                <div class="relative">
+                                    <button
+                                        class="px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white hover:bg-gray-50 flex items-center gap-2"
+                                        id="filterStatut">
+                                        <span>Statut</span>
+                                        <span class="w-4 h-4 flex items-center justify-center"><i
+                                                class="ri-arrow-down-s-line"></i></span>
+                                    </button>
+                                </div>
+                                <button class="px-4 py-2 text-gray-600 hover:text-gray-800 text-sm">
+                                    Réinitialiser
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="relative">
+                                <button
+                                    class="px-4 py-2 border border-gray-300 rounded-lg text-sm bg-white hover:bg-gray-50 flex items-center gap-2"
+                                    id="exportBtn">
+                                    <span class="w-4 h-4 flex items-center justify-center"><i
+                                            class="ri-download-line"></i></span>
+                                    <span>Exporter</span>
+                                    <span class="w-4 h-4 flex items-center justify-center"><i
+                                            class="ri-arrow-down-s-line"></i></span>
+                                </button>
+                                <div class="absolute right-0 top-full mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-10 hidden"
+                                    id="exportMenu">
+                                    <div class="py-1">
+                                        <button
+                                            class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+                                            id="exportExcel">
+                                            <span class="w-4 h-4 flex items-center justify-center"><i
+                                                    class="ri-file-excel-line text-green-600"></i></span>
+                                            <span>Exporter en Excel</span>
+                                        </button>
+                                        <button
+                                            class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+                                            id="exportCSV">
+                                            <span class="w-4 h-4 flex items-center justify-center"><i
+                                                    class="ri-file-text-line text-blue-600"></i></span>
+                                            <span>Exporter en CSV</span>
+                                        </button>
+                                        <button
+                                            class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+                                            id="exportPDF">
+                                            <span class="w-4 h-4 flex items-center justify-center"><i
+                                                    class="ri-file-pdf-line text-red-600"></i></span>
+                                            <span>Exporter en PDF</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button
+                                class="bg-secondary hover:bg-cyan-600 text-white px-6 py-2 !rounded-button font-medium transition-colors duration-300 whitespace-nowrap flex items-center gap-2"
+                                id="addStudentBtn">
+                                <span class="w-5 h-5 flex items-center justify-center"><i
+                                        class="ri-user-add-line"></i></span>
+                                <span>Ajouter un Étudiant</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-200">
+                                    <th class="text-left py-3 px-4 font-medium text-gray-700">Étudiant</th>
+                                    <th class="text-left py-3 px-4 font-medium text-gray-700">Classe</th>
+                                    <th class="text-left py-3 px-4 font-medium text-gray-700">Contact</th>
+                                    <th class="text-left py-3 px-4 font-medium text-gray-700">Statut</th>
+                                    <th class="text-left py-3 px-4 font-medium text-gray-700">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div
+                                                class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                                AM
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-900">Amina Mouhib</p>
+                                                <p class="text-sm text-gray-600">ID: ETU2024001</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex flex-wrap gap-1">
+                                            <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">2ème
+                                                année</span>
+                                            <span
+                                                class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Informatique</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <p class="text-sm text-gray-900">a.mouhib@etudiant.ma</p>
+                                        <p class="text-sm text-gray-600">+212 6 12 34 56 78</p>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span
+                                            class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full font-medium">Actif</span>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center gap-2">
+                                            <a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0dfe2ef2-b1ed-4a73-b653-adcf8a2e0cbd"
+                                                data-readdy="true"
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded">
+                                                <i class="ri-eye-line"></i>
+                                            </a>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded edit-student">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded delete-student">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div
+                                                class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                                KR
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-900">Khalid Rachidi</p>
+                                                <p class="text-sm text-gray-600">ID: ETU2024002</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex flex-wrap gap-1">
+                                            <span
+                                                class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">3ème
+                                                année</span>
+                                            <span
+                                                class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Gestion</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <p class="text-sm text-gray-900">k.rachidi@etudiant.ma</p>
+                                        <p class="text-sm text-gray-600">+212 6 87 65 43 21</p>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span
+                                            class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full font-medium">Actif</span>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center gap-2">
+                                            <a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0dfe2ef2-b1ed-4a73-b653-adcf8a2e0cbd"
+                                                data-readdy="true"
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded">
+                                                <i class="ri-eye-line"></i>
+                                            </a>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded edit-student">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded delete-student">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div
+                                                class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                                SB
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-900">Salma Benkirane</p>
+                                                <p class="text-sm text-gray-600">ID: ETU2024003</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex flex-wrap gap-1">
+                                            <span
+                                                class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">1ère
+                                                année</span>
+                                            <span
+                                                class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Commerce</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <p class="text-sm text-gray-900">s.benkirane@etudiant.ma</p>
+                                        <p class="text-sm text-gray-600">+212 6 55 44 33 22</p>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span
+                                            class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full font-medium">Actif</span>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center gap-2">
+                                            <a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0dfe2ef2-b1ed-4a73-b653-adcf8a2e0cbd"
+                                                data-readdy="true"
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded">
+                                                <i class="ri-eye-line"></i>
+                                            </a>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded edit-student">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded delete-student">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div
+                                                class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                                OT
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-900">Omar Tazi</p>
+                                                <p class="text-sm text-gray-600">ID: ETU2024004</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex flex-wrap gap-1">
+                                            <span
+                                                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">2ème
+                                                année</span>
+                                            <span
+                                                class="px-2 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">Marketing</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <p class="text-sm text-gray-900">o.tazi@etudiant.ma</p>
+                                        <p class="text-sm text-gray-600">+212 6 99 88 77 66</p>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span
+                                            class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full font-medium">En
+                                            congé</span>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center gap-2">
+                                            <a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0dfe2ef2-b1ed-4a73-b653-adcf8a2e0cbd"
+                                                data-readdy="true"
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded">
+                                                <i class="ri-eye-line"></i>
+                                            </a>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded edit-student">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded delete-student">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div
+                                                class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                                NE
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-900">Nadia El Amrani</p>
+                                                <p class="text-sm text-gray-600">ID: ETU2024005</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex flex-wrap gap-1">
+                                            <span
+                                                class="px-2 py-1 bg-indigo-100 text-indigo-800 text-xs rounded-full">3ème
+                                                année</span>
+                                            <span
+                                                class="px-2 py-1 bg-indigo-100 text-indigo-800 text-xs rounded-full">Réseaux</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <p class="text-sm text-gray-900">n.elamrani@etudiant.ma</p>
+                                        <p class="text-sm text-gray-600">+212 6 11 22 33 44</p>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span
+                                            class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full font-medium">Diplômé</span>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center gap-2">
+                                            <a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0dfe2ef2-b1ed-4a73-b653-adcf8a2e0cbd"
+                                                data-readdy="true"
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded">
+                                                <i class="ri-eye-line"></i>
+                                            </a>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded edit-student">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded delete-student">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div
+                                                class="w-10 h-10 bg-teal-500 rounded-full flex items-center justify-center text-white font-semibold">
+                                                YB
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-gray-900">Yassine Bouali</p>
+                                                <p class="text-sm text-gray-600">ID: ETU2024006</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex flex-wrap gap-1">
+                                            <span class="px-2 py-1 bg-teal-100 text-teal-800 text-xs rounded-full">1ère
+                                                année</span>
+                                            <span
+                                                class="px-2 py-1 bg-teal-100 text-teal-800 text-xs rounded-full">Comptabilité</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <p class="text-sm text-gray-900">y.bouali@etudiant.ma</p>
+                                        <p class="text-sm text-gray-600">+212 6 77 88 99 00</p>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <span
+                                            class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full font-medium">Actif</span>
+                                    </td>
+                                    <td class="py-4 px-4">
+                                        <div class="flex items-center gap-2">
+                                            <a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/0dfe2ef2-b1ed-4a73-b653-adcf8a2e0cbd"
+                                                data-readdy="true"
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded">
+                                                <i class="ri-eye-line"></i>
+                                            </a>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-green-600 hover:bg-green-50 rounded edit-student">
+                                                <i class="ri-edit-line"></i>
+                                            </button>
+                                            <button
+                                                class="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-600 hover:bg-red-50 rounded delete-student">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex items-center justify-between mt-6 pt-4 border-t border-gray-200">
+                        <p class="text-sm text-gray-600">Affichage de 1 à 6 sur 1,247 étudiants</p>
+                        <div class="flex items-center gap-2">
+                            <button
+                                class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50 disabled:opacity-50"
+                                disabled>
+                                Précédent
+                            </button>
+                            <button class="px-3 py-1 bg-secondary text-white rounded text-sm">1</button>
+                            <button class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">2</button>
+                            <button class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">3</button>
+                            <button class="px-3 py-1 border border-gray-300 rounded text-sm hover:bg-gray-50">
+                                Suivant
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div id="studentModal"
+        class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-semibold text-primary" id="modalTitle">Ajouter un Étudiant</h3>
+                    <button
+                        class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100"
+                        id="closeModal">
+                        <i class="ri-close-line"></i>
+                    </button>
+                </div>
+            </div>
+            <form class="p-6 space-y-6" id="studentForm">
+                <div>
+                    <h4 class="text-lg font-medium text-gray-900 mb-4">Informations personnelles</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nom *</label>
+                            <input type="text"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Prénom *</label>
+                            <input type="text"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date de naissance</label>
+                            <input type="date"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Photo de profil</label>
+                            <input type="file" accept="image/*"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium text-gray-900 mb-4">Informations académiques</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Niveau *</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="niveau" value="1ere"
+                                        class="w-4 h-4 text-secondary border-gray-300 focus:ring-secondary" checked>
+                                    <span class="text-sm">1ère année</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="niveau" value="2eme"
+                                        class="w-4 h-4 text-secondary border-gray-300 focus:ring-secondary">
+                                    <span class="text-sm">2ème année</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="niveau" value="3eme"
+                                        class="w-4 h-4 text-secondary border-gray-300 focus:ring-secondary">
+                                    <span class="text-sm">3ème année</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Filière *</label>
+                            <div class="grid grid-cols-1 gap-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+                                    <span class="text-sm">Informatique</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+                                    <span class="text-sm">Gestion</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+                                    <span class="text-sm">Commerce</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+                                    <span class="text-sm">Marketing</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+                                    <span class="text-sm">Réseaux</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="checkbox"
+                                        class="w-4 h-4 text-secondary border-gray-300 rounded focus:ring-secondary">
+                                    <span class="text-sm">Comptabilité</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Statut</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="statut" value="actif"
+                                        class="w-4 h-4 text-secondary border-gray-300 focus:ring-secondary" checked>
+                                    <span class="text-sm">Actif</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="statut" value="conge"
+                                        class="w-4 h-4 text-secondary border-gray-300 focus:ring-secondary">
+                                    <span class="text-sm">En congé</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="statut" value="diplome"
+                                        class="w-4 h-4 text-secondary border-gray-300 focus:ring-secondary">
+                                    <span class="text-sm">Diplômé</span>
+                                </label>
+                                <label class="flex items-center space-x-2">
+                                    <input type="radio" name="statut" value="inactif"
+                                        class="w-4 h-4 text-secondary border-gray-300 focus:ring-secondary">
+                                    <span class="text-sm">Inactif</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date d'inscription</label>
+                            <input type="date"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-medium text-gray-900 mb-4">Coordonnées</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                            <input type="email"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent"
+                                required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone *</label>
+                            <input type="tel"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent"
+                                required>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Adresse</label>
+                            <textarea rows="3"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-secondary focus:border-transparent"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-end space-x-4 pt-4 border-t border-gray-200">
+                    <button type="button"
+                        class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                        id="cancelBtn">
+                        Annuler
+                    </button>
+                    <button type="submit"
+                        class="bg-secondary hover:bg-cyan-600 text-white px-6 py-2 !rounded-button font-medium transition-colors duration-300 whitespace-nowrap">
+                        Enregistrer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="deleteModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex items-center justify-center w-12 h-12 mx-auto bg-red-100 rounded-full mb-4">
+                    <i class="ri-delete-bin-line text-red-600 text-xl"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-gray-900 text-center mb-2">Supprimer l'étudiant</h3>
+                <p class="text-gray-600 text-center mb-6">Êtes-vous sûr de vouloir supprimer cet étudiant ? Cette action
+                    est irréversible.</p>
+                <div class="flex items-center justify-center space-x-4">
+                    <button
+                        class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                        id="cancelDeleteBtn">
+                        Annuler
+                    </button>
+                    <button
+                        class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 !rounded-button font-medium transition-colors duration-300 whitespace-nowrap"
+                        id="confirmDeleteBtn">
+                        Supprimer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="bg-primary text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <span class="w-8 h-8 flex items-center justify-center"><i
+                                class="ri-graduation-cap-fill text-secondary text-xl"></i></span>
+                        <h3 class="text-lg font-semibold">Gestion Scolarité</h3>
+                    </div>
+                    <p class="text-gray-300 font-roboto text-sm leading-relaxed">
+                        Solution complète pour la gestion des établissements scolaires.
+                        Interface moderne, fonctionnalités avancées et facilité d'utilisation.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <div class="space-y-2 text-sm font-roboto">
+                        <p class="flex items-center space-x-2 text-gray-300">
+                            <span class="w-4 h-4 flex items-center justify-center"><i class="ri-mail-line"></i></span>
+                            <span>contact@gestion-scolarite.ma</span>
+                        </p>
+                        <p class="flex items-center space-x-2 text-gray-300">
+                            <span class="w-4 h-4 flex items-center justify-center"><i class="ri-phone-line"></i></span>
+                            <span>+212 5 22 XX XX XX</span>
+                        </p>
+                        <p class="flex items-center space-x-2 text-gray-300">
+                            <span class="w-4 h-4 flex items-center justify-center"><i
+                                    class="ri-map-pin-line"></i></span>
+                            <span>Casablanca, Maroc</span>
+                        </p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Liens utiles</h4>
+                    <div class="space-y-2 text-sm font-roboto">
+                        <a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Documentation</a>
+                        <a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Support
+                            technique</a>
+                        <a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Politique de
+                            confidentialité</a>
+                        <a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Conditions
+                            d'utilisation</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-slate-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400 text-sm font-roboto">
+                    © 2024 Gestion Scolarité. Tous droits réservés.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <script id="mobileMenuToggle">
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', function () {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+    <script id="modalManagement">
+        document.addEventListener('DOMContentLoaded', function () {
+            const addStudentBtn = document.getElementById('addStudentBtn');
+            const studentModal = document.getElementById('studentModal');
+            const closeModal = document.getElementById('closeModal');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const modalTitle = document.getElementById('modalTitle');
+            const studentForm = document.getElementById('studentForm');
+            function openModal(isEdit = false) {
+                modalTitle.textContent = isEdit ? 'Modifier l\'étudiant' : 'Ajouter un étudiant';
+                studentModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeModalFunc() {
+                studentModal.classList.add('hidden');
+                document.body.style.overflow = '';
+                studentForm.reset();
+            }
+            addStudentBtn.addEventListener('click', () => openModal(false));
+            closeModal.addEventListener('click', closeModalFunc);
+            cancelBtn.addEventListener('click', closeModalFunc);
+            studentModal.addEventListener('click', function (e) {
+                if (e.target === studentModal) {
+                    closeModalFunc();
+                }
+            });
+            document.querySelectorAll('.edit-student').forEach(btn => {
+                btn.addEventListener('click', () => openModal(true));
+            });
+            studentForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                closeModalFunc();
+            });
+        });
+    </script>
+    <script id="deleteConfirmation">
+        document.addEventListener('DOMContentLoaded', function () {
+            const deleteModal = document.getElementById('deleteModal');
+            const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+            const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+            function openDeleteModal() {
+                deleteModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeDeleteModal() {
+                deleteModal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+            document.querySelectorAll('.delete-student').forEach(btn => {
+                btn.addEventListener('click', openDeleteModal);
+            });
+            cancelDeleteBtn.addEventListener('click', closeDeleteModal);
+            confirmDeleteBtn.addEventListener('click', closeDeleteModal);
+            deleteModal.addEventListener('click', function (e) {
+                if (e.target === deleteModal) {
+                    closeDeleteModal();
+                }
+            });
+        });
+    </script>
+    <script id="searchAndFilter">
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.querySelector('input[placeholder*="Rechercher"]');
+            const tableRows = document.querySelectorAll('tbody tr');
+            searchInput.addEventListener('input', function () {
+                const searchTerm = this.value.toLowerCase();
+                tableRows.forEach(row => {
+                    const studentName = row.querySelector('p.font-medium').textContent.toLowerCase();
+                    const classes = row.querySelectorAll('.bg-blue-100, .bg-purple-100, .bg-green-100, .bg-orange-100, .bg-indigo-100, .bg-teal-100');
+                    let classText = '';
+                    classes.forEach(classSpan => {
+                        classText += classSpan.textContent.toLowerCase() + ' ';
+                    });
+                    const email = row.querySelector('td:nth-child(3) p.text-sm.text-gray-900').textContent.toLowerCase();
+                    if (studentName.includes(searchTerm) || classText.includes(searchTerm) || email.includes(searchTerm)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+    <script id="exportFunctionality">
+        document.addEventListener('DOMContentLoaded', function () {
+            const exportBtn = document.getElementById('exportBtn');
+            const exportMenu = document.getElementById('exportMenu');
+            const exportExcel = document.getElementById('exportExcel');
+            const exportCSV = document.getElementById('exportCSV');
+            const exportPDF = document.getElementById('exportPDF');
+            function toggleExportMenu() {
+                exportMenu.classList.toggle('hidden');
+            }
+            function closeExportMenu() {
+                exportMenu.classList.add('hidden');
+            }
+            function getStudentsData() {
+                const students = [];
+                const tableRows = document.querySelectorAll('tbody tr');
+                tableRows.forEach(row => {
+                    const name = row.querySelector('p.font-medium').textContent;
+                    const id = row.querySelector('p.text-sm.text-gray-600').textContent;
+                    const email = row.querySelector('td:nth-child(3) p.text-sm.text-gray-900').textContent;
+                    const phone = row.querySelector('td:nth-child(3) p.text-sm.text-gray-600').textContent;
+                    const status = row.querySelector('td:nth-child(4) span').textContent;
+                    const classes = [];
+                    row.querySelectorAll('td:nth-child(2) span').forEach(span => {
+                        classes.push(span.textContent);
+                    });
+                    students.push({
+                        name,
+                        id,
+                        email,
+                        phone,
+                        status,
+                        classes: classes.join(', ')
+                    });
+                });
+                return students;
+            }
+            function downloadFile(content, filename, type) {
+                const blob = new Blob([content], { type });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                window.URL.revokeObjectURL(url);
+            }
+            function exportToCSV() {
+                const students = getStudentsData();
+                let csv = 'Nom,ID,Email,Téléphone,Statut,Classe\n';
+                students.forEach(student => {
+                    csv += `"${student.name}","${student.id}","${student.email}","${student.phone}","${student.status}","${student.classes}"\n`;
+                });
+                downloadFile(csv, 'etudiants.csv', 'text/csv');
+            }
+            function exportToExcel() {
+                const students = getStudentsData();
+                let html = `
+<table>
+<tr>
+<th>Nom</th>
+<th>ID</th>
+<th>Email</th>
+<th>Téléphone</th>
+<th>Statut</th>
+<th>Classe</th>
+</tr>`;
+                students.forEach(student => {
+                    html += `
+<tr>
+<td>${student.name}</td>
+<td>${student.id}</td>
+<td>${student.email}</td>
+<td>${student.phone}</td>
+<td>${student.status}</td>
+<td>${student.classes}</td>
+</tr>`;
+                });
+                html += '</table>';
+                downloadFile(html, 'etudiants.xls', 'application/vnd.ms-excel');
+            }
+            function exportToPDF() {
+                const students = getStudentsData();
+                let content = 'Liste des Étudiants\n\n';
+                students.forEach(student => {
+                    content += `Nom: ${student.name}\n`;
+                    content += `ID: ${student.id}\n`;
+                    content += `Email: ${student.email}\n`;
+                    content += `Téléphone: ${student.phone}\n`;
+                    content += `Statut: ${student.status}\n`;
+                    content += `Classe: ${student.classes}\n\n`;
+                });
+                downloadFile(content, 'etudiants.txt', 'text/plain');
+            }
+            exportBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                toggleExportMenu();
+            });
+            exportExcel.addEventListener('click', function () {
+                exportToExcel();
+                closeExportMenu();
+            });
+            exportCSV.addEventListener('click', function () {
+                exportToCSV();
+                closeExportMenu();
+            });
+            exportPDF.addEventListener('click', function () {
+                exportToPDF();
+                closeExportMenu();
+            });
+            document.addEventListener('click', function (e) {
+                if (!exportBtn.contains(e.target) && !exportMenu.contains(e.target)) {
+                    closeExportMenu();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Gestion Scolarité — Coming Soon</title>
-    <meta name="description" content="Gestion Scolarité — Coming on 20 Oct 2025 at 22:00">
+    <meta name="description" content="Gestion Scolarité — Coming on 1 Nov 2025 at 00:00">
     <style>
         :root { color-scheme: light dark; }
         * { box-sizing: border-box; }
@@ -120,7 +120,7 @@
 <body>
     <main class="container" aria-live="polite">
         <h1 class="brand">Gestion Scolarité</h1>
-        <p class="subtitle" id="statusText">Coming on 20 Oct 2025 at 22:00</p>
+        <p class="subtitle" id="statusText">Coming on 1 Nov 2025 at 00:00</p>
 
         <section class="countdown" role="timer" aria-atomic="true" aria-label="Countdown to launch">
             <div class="tile" aria-label="Days">
@@ -142,35 +142,19 @@
         </section>
 
         <p class="meta">
-            Target: <time id="targetTime" datetime="2025-10-20T22:00:00">20 Oct 2025, 22:00</time>
+            Target: <time id="targetTime" datetime="2025-11-01T00:00:00">1 Nov 2025, 00:00</time>
         </p>
 
         <p class="footer">© <span id="year"></span> Gestion Scolarité</p>
-		<button id="adminBtn" class="btn" type="button">Login as Admin</button>
+		<a href="index.php"><button id="demoBtn" class="btn" type="button">Visit Demo</button></a>
     </main>
 
-	<div id="modalOverlay" class="overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-		<div class="modal">
-			<header id="modalTitle">Admin Login</header>
-			<p>Enter the admin password to continue.</p>
-			<form id="adminForm">
-				<div class="field">
-					<label for="adminPassword">Password</label>
-					<input id="adminPassword" class="input" type="password" autocomplete="current-password" placeholder="Enter password" required>
-				</div>
-				<div class="row">
-					<button type="button" id="cancelBtn" class="btn secondary">Cancel</button>
-					<button type="submit" class="btn">Login</button>
-				</div>
-			</form>
-		</div>
-	</div>
 
     <script>
         (function () {
             // Configure target launch time here. Interpreted in local timezone.
-            // If you need a specific timezone, replace with UTC form: new Date('2025-10-20T20:00:00Z')
-            const launchDateLocal = new Date('2025-10-20T22:00:00');
+            // If you need a specific timezone, replace with UTC form: new Date('2025-11-01T00:00:00Z')
+            const launchDateLocal = new Date('2025-11-01T00:00:00');
 
             const daysEl = document.getElementById('days');
             const hoursEl = document.getElementById('hours');
@@ -212,42 +196,6 @@
 
             const timerId = setInterval(updateCountdown, 1000);
             updateCountdown();
-
-			// Admin modal logic
-			const ADMIN_PASSWORD = 'RENGOKU@.*';
-			const adminBtn = document.getElementById('adminBtn');
-			const overlay = document.getElementById('modalOverlay');
-			const form = document.getElementById('adminForm');
-			const passwordInput = document.getElementById('adminPassword');
-			const cancelBtn = document.getElementById('cancelBtn');
-
-			function openModal() {
-				overlay.setAttribute('aria-hidden', 'false');
-				passwordInput.value = '';
-				setTimeout(() => passwordInput.focus(), 0);
-			}
-
-			function closeModal() {
-				overlay.setAttribute('aria-hidden', 'true');
-				adminBtn.focus();
-			}
-
-			adminBtn.addEventListener('click', openModal);
-			cancelBtn.addEventListener('click', closeModal);
-			overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
-			document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.getAttribute('aria-hidden') === 'false') closeModal(); });
-
-			form.addEventListener('submit', (e) => {
-				e.preventDefault();
-				const ok = passwordInput.value === ADMIN_PASSWORD;
-				if (ok) {
-					closeModal();
-					window.location.href = 'index2.html';
-				} else {
-					alert('Invalid password.');
-					passwordInput.focus();
-				}
-			});
         })();
     </script>
 </body>
