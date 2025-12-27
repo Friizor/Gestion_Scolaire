@@ -96,12 +96,12 @@ if ($_POST && isset($_POST['admin_password'])) {
                     <h1 class="text-xl font-semibold text-white">Gestion Scolarité</h1>
                 </div>
                 <nav class="hidden md:flex items-center space-x-8">
-                    <a href="#"
+                    <a href="index.php"
                         class="text-white hover:text-secondary transition-colors duration-300 border-b-2 border-secondary pb-1">Tableau
                         de bord</a>
-                    <a href="enseignants.html"
+                    <a href="teachers.html"
                         class="text-gray-300 hover:text-secondary transition-colors duration-300">Enseignants</a>
-                    <a href="#" class="text-gray-300 hover:text-secondary transition-colors duration-300">Étudiants</a>
+                    <a href="student.html" class="text-gray-300 hover:text-secondary transition-colors duration-300">Étudiants</a>
                     <a href="#" class="text-gray-300 hover:text-secondary transition-colors duration-300">Salles</a>
                     <a href="#" class="text-gray-300 hover:text-secondary transition-colors duration-300">Branches</a>
                 </nav>
@@ -112,11 +112,10 @@ if ($_POST && isset($_POST['admin_password'])) {
         </div>
         <div class="md:hidden hidden bg-primary border-t border-slate-700" id="mobileMenu">
             <div class="px-6 py-4 space-y-3">
-                <a href="#" class="block text-white hover:text-secondary transition-colors">Tableau de bord</a>
-                <a href="https://readdy.ai/home/14e90b69-6801-40c2-bf84-16eedf54120a/d5202888-81c5-4403-853e-b0c2a2196e74"
-                    data-readdy="true"
+                <a href="index.php" class="block text-white hover:text-secondary transition-colors">Tableau de bord</a>
+                <a href="teachers.html"
                     class="block text-gray-300 hover:text-secondary transition-colors">Enseignants</a>
-                <a href="" class="block text-gray-300 hover:text-secondary transition-colors">Étudiants</a>
+                <a href="student.html" class="block text-gray-300 hover:text-secondary transition-colors">Étudiants</a>
                 <a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Salles</a>
                 <a href="#" class="block text-gray-300 hover:text-secondary transition-colors">Branches</a>
             </div>
